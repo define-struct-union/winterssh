@@ -1,4 +1,4 @@
-# winterssh
+# winterssh ❄️
 
 **Windows Terminal ssh reconnector.** When an ssh session drops (or you log out), a card appears right in the
 tab. Press Enter and you are back on the same server, in the same folder, with your AI CLI (`claude`, `agy`) resumed.
