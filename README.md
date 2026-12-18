@@ -17,18 +17,19 @@ tab. Press Enter and you are back on the same server, in the same folder, with y
 
 ## Install
 
-You need Windows 10/11 with the OpenSSH client (built in) and the [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0)
-(`winget install Microsoft.DotNet.SDK.8`). The server needs bash and an sshd that accepts `LC_*` variables
-(the default on Debian/Ubuntu).
+In PowerShell:
 
 ```powershell
-git clone https://github.com/define-struct-union/winterssh
-cd winterssh
-.\install.cmd
+irm https://raw.githubusercontent.com/define-struct-union/winterssh/main/install.ps1 | iex
 ```
 
-`install.cmd` builds winterssh, copies it to `%LOCALAPPDATA%\winterssh`, adds the `ssh` function to your PowerShell
-profile and offers to set up servers. In a new tab, set up each server once, then use ssh as always:
+This downloads the source, builds it with the .NET 8 SDK (offering to install it with winget if it's missing),
+installs winterssh to `%LOCALAPPDATA%\winterssh`, adds the `ssh` function to your PowerShell profile and offers to
+set up servers. No admin rights needed; run it again to update. Prefer to read first? Clone the repo and run
+`install.cmd`.
+
+You need Windows 10/11 with the OpenSSH client (built in). Servers need bash and an sshd that accepts `LC_*`
+variables (the default on Debian/Ubuntu). In a new tab, set up each server once, then use ssh as always:
 
 ```powershell
 ssh --install-remote myserver
