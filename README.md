@@ -46,8 +46,17 @@ Optional, in `%APPDATA%\winterssh\settings.json`:
 { "ShowCardOnLogout": true, "ConnectTimeoutSeconds": 4, "RetryDelaySeconds": 3 }
 ```
 
-To resume another tool, add `mytool() { _winterssh_run mytool "$@"; }` to `~/.winterssh.sh` on the server
-(it resumes with `-c`).
+### Other tools
+
+`claude` and `agy` are resumed with `-c`. To add a tool, put a line like this in `~/.winterssh.tools` on the server:
+
+```bash
+mytool() { _winterssh_run '--continue' mytool "$@"; }
+```
+
+The first argument lists the tool's resume flags, separated by `|`. On restore the first one is added, unless you
+already started the tool with one of them (`--continue`, `--resume=…`), so nothing is doubled. Use `''` to just
+start the tool again with the same arguments.
 
 ## Notes
 
@@ -58,7 +67,7 @@ To resume another tool, add `mytool() { _winterssh_run mytool "$@"; }` to `~/.wi
 ## Uninstall
 
 Run `ssh --uninstall` and delete `%LOCALAPPDATA%\winterssh`. On servers, remove the `# winterssh` lines from
-`~/.bashrc`, then `~/.winterssh.sh` and `~/.cache/winterssh`.
+`~/.bashrc`, then `~/.winterssh.sh`, `~/.winterssh.tools` and `~/.cache/winterssh`.
 
 ## License
 
